@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-size="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>NTS Mock Exam — Senior Executive & Liaison Officer</title>
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #12161e;
+    --surface: #1a202c;
+    --surface2: #222938;
+    --border: #2c3648;
+    --text: #dce3ee;
+    --muted: #93a1b7;
+    --accent: #68a4f1;
+    --accent-soft: rgba(104,164,241,.14);
+    --ok: #5bc28c;
+    --ok-soft: rgba(91,194,140,.14);
+    --bad: #e37979;
+    --bad-soft: rgba(227,121,121,.14);
+    --warn: #e0b05e;
+    --warn-soft: rgba(224,176,94,.13);
+    --shadow: 0 6px 24px rgba(0,0,0,.28);
+  }
+  [data-theme="sepia"] {
+    --bg: #f1e8d6;
+    --surface: #faf4e7;
+    --surface2: #efe5d1;
+    --border: #d8c8ae;
+    --text: #3a3125;
+    --muted: #70604c;
+    --accent: #8f5722;
+    --accent-soft: rgba(143,87,34,.11);
+    --ok: #2e764d;
+    --ok-soft: rgba(46,118,77,.11);
+    --bad: #a83c3c;
+    --bad-soft: rgba(168,60,60,.11);
+    --warn: #946515;
+    --warn-soft: rgba(148,101,21,.12);
+    --shadow: 0 4px 18px rgba(70,50,25,.08);
+  }
+  [data-theme="light"] {
+    --bg: #edf0f5;
+    --surface: #f7f8fb;
+    --surface2: #e7ebf2;
+    --border: #cfd6e2;
+    --text: #222b38;
+    --muted: #5a677a;
+    --accent: #2c60b5;
+    --accent-soft: rgba(44,96,181,.10);
+    --ok: #1f7a4c;
+    --ok-soft: rgba(31,122,76,.10);
+    --bad: #b53a3a;
+    --bad-soft: rgba(181,58,58,.10);
+    --warn: #9c6b12;
+    --warn-soft: rgba(156,107,18,.12);
+    --shadow: 0 4px 18px rgba(20,30,50,.07);
+  }
+  [data-size="sm"] { --fs: 15px; --qfs: 17px; }
+  [data-size="md"] { --fs: 16px; --qfs: 19px; }
+  [data-size="lg"] { --fs: 18px; --qfs: 22px; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: var(--fs); line-height: 1.55;
+    min-height: 100vh;
+  }
+  #blue-shield {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: rgba(255,168,52,0.09); opacity: 0; transition: opacity .2s;
+  }
+  #blue-shield.on { opacity: 1; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    height: 56px; padding: 0 14px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { font-weight: 700; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand small { font-weight: 500; color: var(--muted); font-size: 12px; display: block; line-height: 1.1; }
+  .top-actions { display: flex; align-items: center; gap: 6px; position: relative; }
+  .icon-btn {
+    height: 36px; min-width: 36px; padding: 0 10px;
+    border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .icon-btn:active { transform: scale(.97); }
+  .popover {
+    position: absolute; top: 44px; right: 0; width: 250px; z-index: 80;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow); display: none;
+  }
+  .popover.open { display: block; }
+  .pop-label { font-size: 12px; color: var(--muted); font-weight: 600; margin: 10px 0 6px; }
+  .pop-label:first-child { margin-top: 0; }
+  .swatch-row, .seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .chip-btn {
+    padding: 8px 4px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text);
+    font-size: 13px; font-weight: 600; cursor: pointer; text-align: center;
+  }
+  .chip-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--border); font-size: 14px;
+  }
+  .switch {
+    width: 44px; height: 24px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface2); position: relative; cursor: pointer; padding: 0;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: .18s;
+  }
+  .switch.on { background: var(--accent-soft); border-color: var(--accent); }
+  .switch.on::after { left: 22px; background: var(--accent); }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 96px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
+  }
+  .hide { display: none !important; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 10px; text-align: center;
+  }
+  .stat b { font-size: 22px; display: block; color: var(--accent); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .sync-pill {
+    font-size: 12px; color: var(--muted); margin: 0 0 14px; text-align: center;
+  }
+  .sync-pill.ok { color: var(--ok); }
+
+  h2.section-t { font-size: 18px; margin: 0 0 14px; }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .mode-card {
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 12px;
+    background: var(--surface2); cursor: pointer; text-align: left; color: var(--text);
+  }
+  .mode-card b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .mode-card span { font-size: 12px; color: var(--muted); display: block; line-height: 1.35; }
+  .mode-card.active { border-color: var(--accent); background: var(--accent-soft); }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  select, textarea {
+    width: 100%; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+    font-size: 15px; font-family: inherit;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .btn-primary {
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    background: var(--accent); color: #0e131b; font-weight: 700; font-size: 16px;
+    cursor: pointer; margin-top: 6px;
+  }
+  [data-theme="sepia"] .btn-primary, [data-theme="light"] .btn-primary { color: #f8fafc; }
+  .btn-secondary {
+    padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer;
+  }
+  .util-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+  .progress-track { height: 4px; background: var(--surface2); width: 100%; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px;
+    padding: 4px 9px; border-radius: 8px; background: var(--warn-soft); color: var(--warn);
+  }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; align-items: center; }
+  .badge {
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .badge.band { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+  .badge.flagged { background: var(--warn-soft); color: var(--warn); }
+  .q-text { font-size: var(--qfs); font-weight: 600; line-height: 1.5; margin: 0 0 18px; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    width: 100%; text-align: left; padding: 14px 14px;
+    border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface2); color: var(--text);
+    font-size: var(--fs); line-height: 1.45; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 12px; transition: border-color .15s, background .15s;
+  }
+  .opt-key {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: var(--muted);
+  }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.selected .opt-key { border-color: var(--accent); color: var(--accent); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+  .opt-btn.correct .opt-key { border-color: var(--ok); color: var(--ok); }
+  .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .opt-btn.wrong .opt-key { border-color: var(--bad); color: var(--bad); }
+
+  .explain-card {
+    margin-top: 18px; border-radius: 12px; padding: 14px;
+    background: var(--surface2); border: 1px solid var(--border);
+  }
+  .exp-verdict { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .exp-verdict.ok { color: var(--ok); }
+  .exp-verdict.bad { color: var(--bad); }
+  .exp-trap {
+    margin-top: 10px; padding: 9px 11px; border-radius: 8px;
+    background: var(--warn-soft); border-left: 3px solid var(--warn); font-size: 14px;
+  }
+  .exp-trick {
+    margin-top: 8px; padding: 9px 11px; border-radius: 8px;
+    background: var(--accent-soft); border-left: 3px solid var(--accent); font-size: 14px;
+  }
+  .exp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .footer-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .footer-inner { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+  .f-btn {
+    padding: 12px 10px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+  .f-btn.next { background: var(--accent); border-color: var(--accent); color: #0e131b; }
+  [data-theme="sepia"] .f-btn.next, [data-theme="light"] .f-btn.next { color: #f8fafc; }
+  .f-btn.flag.on { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .f-btn:disabled { opacity: .45; cursor: default; }
+
+  .score-hero { text-align: center; padding: 12px 0 18px; }
+  .score-hero .big { font-size: 46px; font-weight: 800; color: var(--accent); line-height: 1.05; }
+  .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 18px; }
+  .mini-stat {
+    background: var(--surface2); border-radius: 10px; padding: 10px 4px; text-align: center;
+  }
+  .mini-stat b { display: block; font-size: 18px; }
+  .mini-stat span { font-size: 11px; color: var(--muted); }
+  .bar-row { margin-bottom: 9px; font-size: 13px; }
+  .bar-head { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .bar-bg { height: 7px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+  .bar-in { height: 100%; background: var(--accent); }
+  .rev-item {
+    border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-top: 10px;
+    background: var(--surface2);
+  }
+  .rev-q { font-weight: 600; font-size: 14.5px; margin-bottom: 6px; }
+  .rev-meta { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.55);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; font-size: 17px; }
+  .map-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .map-cell {
+    padding: 10px 0; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-weight: 700; cursor: pointer; font-size: 13px;
+  }
+  .map-cell.ans { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .map-cell.flg { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .map-cell.cur { outline: 2px solid var(--text); }
+  table.bp { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.bp th, table.bp td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  table.bp th { color: var(--muted); font-weight: 600; }
+  .msg { font-size: 13px; margin-top: 8px; }
+  .msg.ok { color: var(--ok); }
+  .msg.bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div id="blue-shield"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span id="brand-title">NTS Mock Exam</span>
+    <small id="brand-sub">Senior Executive &amp; Liaison Officer</small>
+  </div>
+  <div class="top-actions">
+    <span id="exam-timer" class="timer-pill hide">00:00</span>
+    <button id="btn-map" class="icon-btn hide" title="Question Map">Map</button>
+    <button id="theme-cycle-btn" class="icon-btn" title="Switch Theme">🌙</button>
+    <button id="aa-btn" class="icon-btn" title="Display &amp; Eye-Care">Aa</button>
+    <button id="btn-exit" class="icon-btn hide" title="Exit Test">Exit</button>
+    <div id="aa-popover" class="popover">
+      <div class="pop-label">Eye-Care Theme</div>
+      <div class="swatch-row">
+        <button class="chip-btn" data-set-theme="dark">Dark</button>
+        <button class="chip-btn" data-set-theme="sepia">Sepia</button>
+        <button class="chip-btn" data-set-theme="light">Light</button>
+      </div>
+      <div class="pop-label">Text Size</div>
+      <div class="seg-row">
+        <button class="chip-btn" data-set-size="sm">A-</button>
+        <button class="chip-btn" data-set-size="md">Normal</button>
+        <button class="chip-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="toggle-row">
+        <span>Blue-Light Shield</span>
+        <button id="shield-toggle" class="switch" aria-label="Toggle Blue Light Shield"></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div id="exam-progress-wrap" class="progress-track hide"><div id="exam-progress-fill" class="progress-fill"></div></div>
+
+<main class="wrap">
+  <section id="view-home">
+    <div class="stats-row">
+      <div class="stat"><b id="stat-total">0</b><span>Total Bank</span></div>
+      <div class="stat"><b id="stat-unseen">0</b><span>Unseen</span></div>
+      <div class="stat"><b id="stat-mastered">0</b><span>Mastered</span></div>
+    </div>
+    <p id="pack-status" class="sync-pill">Checking pack1.json…</p>
+
+    <div class="card">
+      <h2 class="section-t">Start New Random Test</h2>
+      <div class="mode-grid">
+        <button id="mode-practice" class="mode-card active" type="button">
+          <b>Practice (Learn)</b>
+          <span>Instant explanation, trap &amp; memory trick on each page</span>
+        </button>
+        <button id="mode-exam" class="mode-card" type="button">
+          <b>Real Exam (Timed)</b>
+          <span>No hints until submit — true CBT exam mode</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="sel-part">Syllabus Part (12 Sub-Parts)</label>
+        <select id="sel-part"></select>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="sel-band">Priority Band (100%→5%)</label>
+          <select id="sel-band"></select>
+        </div>
+        <div class="field">
+          <label for="sel-count">Questions</label>
+          <select id="sel-count">
+            <option value="10">10 MCQs</option>
+            <option value="20" selected>20 MCQs</option>
+            <option value="30">30 MCQs</option>
+            <option value="50">50 MCQs</option>
+            <option value="9999">All Matching</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary" type="button">Start Test →</button>
+
+      <div class="util-row">
+        <button id="btn-open-import" class="btn-secondary" type="button">+ Import JSON</button>
+        <button id="btn-open-blueprint" class="btn-secondary" type="button">Blueprint (100→5%)</button>
+        <button id="btn-export" class="btn-secondary" type="button">Export Backup</button>
+        <button id="btn-reset-progress" class="btn-secondary" type="button">Reset History</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-exam" class="hide">
+    <div class="card">
+      <div class="q-meta">
+        <span id="q-part" class="badge"></span>
+        <span id="q-band" class="badge band"></span>
+        <span id="q-status" class="badge flagged hide">Flagged</span>
+      </div>
+      <p id="q-text" class="q-text"></p>
+      <div id="q-options" class="opts"></div>
+
+      <div id="explain-card" class="explain-card hide">
+        <div id="exp-verdict" class="exp-verdict"></div>
+        <div id="exp-text"></div>
+        <div id="exp-trap" class="exp-trap hide"></div>
+        <div id="exp-trick" class="exp-trick hide"></div>
+        <div class="exp-actions">
+          <button id="btn-listen" class="btn-secondary" type="button">🔊 Listen</button>
+          <button id="btn-master" class="btn-secondary" type="button">Mark Mastered</button>
+          <button id="btn-review-later" class="btn-secondary" type="button">Flag for Review</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-result" class="hide">
+    <div class="card">
+      <div class="score-hero">
+        <div id="res-pct" class="big">0%</div>
+        <div id="res-score" style="color:var(--muted);font-weight:600">0 / 0 Correct</div>
+      </div>
+      <div class="score-grid">
+        <div class="mini-stat"><b id="res-correct" style="color:var(--ok)">0</b><span>Correct</span></div>
+        <div class="mini-stat"><b id="res-wrong" style="color:var(--bad)">0</b><span>Wrong</span></div>
+        <div class="mini-stat"><b id="res-skip" style="color:var(--warn)">0</b><span>Skipped</span></div>
+        <div class="mini-stat"><b id="res-time">0:00</b><span>Time</span></div>
+      </div>
+
+      <h3 style="margin:0 0 8px;font-size:15px">Part-wise Breakdown</h3>
+      <div id="res-breakdown"></div>
+
+      <div class="util-row" style="margin-top:16px">
+        <button id="btn-retry-wrong" class="btn-secondary" type="button">Retry Wrong Only</button>
+        <button id="btn-new-test" class="btn-secondary" type="button">New Random Test</button>
+      </div>
+      <button id="btn-home" class="btn-primary" type="button" style="margin-top:10px">Back to Home</button>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h3 style="margin:0;font-size:15px">Answer Review</h3>
+        <select id="rev-filter" style="width:auto;padding:6px 10px;font-size:13px">
+          <option value="all">All Questions</option>
+          <option value="wrong">Wrong / Skipped</option>
+          <option value="flagged">Flagged</option>
+        </select>
+      </div>
+      <div id="res-review-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="exam-footer" class="footer-bar hide">
+  <div class="footer-inner">
+    <button id="btn-prev" class="f-btn" type="button">← Previous</button>
+    <button id="btn-flag" class="f-btn flag" type="button">Flag</button>
+    <button id
