@@ -20,6 +20,8 @@
     --bad-soft: rgba(227,121,121,.14);
     --warn: #e0b05e;
     --warn-soft: rgba(224,176,94,.13);
+    --imp: #f0c05a;
+    --imp-soft: rgba(240,192,90,.16);
     --shadow: 0 6px 24px rgba(0,0,0,.28);
   }
   [data-theme="sepia"] {
@@ -37,6 +39,8 @@
     --bad-soft: rgba(168,60,60,.11);
     --warn: #946515;
     --warn-soft: rgba(148,101,21,.12);
+    --imp: #b37400;
+    --imp-soft: rgba(179,116,0,.14);
     --shadow: 0 4px 18px rgba(70,50,25,.08);
   }
   [data-theme="light"] {
@@ -54,6 +58,8 @@
     --bad-soft: rgba(181,58,58,.10);
     --warn: #9c6b12;
     --warn-soft: rgba(156,107,18,.12);
+    --imp: #b37400;
+    --imp-soft: rgba(179,116,0,.13);
     --shadow: 0 4px 18px rgba(20,30,50,.07);
   }
   [data-size="sm"] { --fs: 15px; --qfs: 17px; }
@@ -136,15 +142,19 @@
   }
   .hide { display: none !important; }
 
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; }
+  @media (max-width: 520px) {
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+  }
   .stat {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 13px; padding: 11px 6px; text-align: center;
+    border-radius: 13px; padding: 10px 4px; text-align: center;
   }
-  .stat b { font-size: 20px; display: block; color: var(--accent); line-height: 1.2; }
+  .stat b { font-size: 19px; display: block; color: var(--accent); line-height: 1.2; }
   .stat b.warn-c { color: var(--bad); }
   .stat b.ok-c { color: var(--ok); }
-  .stat span { font-size: 11px; color: var(--muted); }
+  .stat b.imp-c { color: var(--imp); }
+  .stat span { font-size: 10.5px; color: var(--muted); }
 
   .sync-bar {
     display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -194,6 +204,7 @@
     background: var(--surface2); color: var(--text); font-weight: 600; font-size: 13.5px; cursor: pointer;
   }
   .btn-secondary:disabled { opacity: .45; cursor: default; }
+  .btn-secondary.imp.on { border-color: var(--imp); background: var(--imp-soft); color: var(--imp); }
   .util-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
 
   .progress-track { height: 4px; background: var(--surface2); width: 100%; }
@@ -209,6 +220,7 @@
   }
   .badge.band { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
   .badge.flagged { background: var(--warn-soft); color: var(--warn); }
+  .badge.important { background: var(--imp-soft); color: var(--imp); border: 1px solid rgba(240,192,90,.45); }
   .q-text { font-size: var(--qfs); font-weight: 600; line-height: 1.5; margin: 0 0 18px; }
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .opt-btn {
@@ -253,14 +265,15 @@
     background: var(--surface); border-top: 1px solid var(--border);
     padding: 10px 14px;
   }
-  .footer-inner { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+  .footer-inner { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 6px; }
   .f-btn {
-    padding: 12px 10px; border-radius: 11px; border: 1px solid var(--border);
-    background: var(--surface2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer;
+    padding: 12px 8px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-weight: 700; font-size: 13.5px; cursor: pointer;
   }
   .f-btn.next { background: var(--accent); border-color: var(--accent); color: #0e131b; }
   [data-theme="sepia"] .f-btn.next, [data-theme="light"] .f-btn.next { color: #f8fafc; }
   .f-btn.flag.on { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .f-btn.imp.on { border-color: var(--imp); background: var(--imp-soft); color: var(--imp); }
   .f-btn:disabled { opacity: .45; cursor: default; }
 
   .score-hero { text-align: center; padding: 10px 0 14px; }
@@ -301,6 +314,7 @@
   }
   .map-cell.ans { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .map-cell.flg { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .map-cell.imp { border-color: var(--imp); background: var(--imp-soft); color: var(--imp); }
   .map-cell.cur { outline: 2px solid var(--text); }
   table.bp { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
   table.bp th, table.bp td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -354,6 +368,7 @@
       <div class="stat"><b id="stat-unseen">0</b><span>Unseen</span></div>
       <div class="stat"><b id="stat-wrong" class="warn-c">0</b><span>Wrong</span></div>
       <div class="stat"><b id="stat-mastered" class="ok-c">0</b><span>Mastered</span></div>
+      <div class="stat"><b id="stat-important" class="imp-c">0</b><span>Important ★</span></div>
     </div>
 
     <div class="sync-bar">
@@ -401,6 +416,7 @@
         <label for="sel-pool">Question Pool</label>
         <select id="sel-pool">
           <option value="all" selected>All (Unseen First — No Repeat)</option>
+          <option value="important">Important Only ★ (Saved for Revision)</option>
           <option value="unseen">Unseen Only</option>
           <option value="wrong">Wrong / Weak Only</option>
           <option value="unmastered">Not Mastered Yet</option>
@@ -423,6 +439,7 @@
       <div class="q-meta">
         <span id="q-part" class="badge"></span>
         <span id="q-band" class="badge band"></span>
+        <span id="q-imp-badge" class="badge important hide">★ Important</span>
         <span id="q-status" class="badge flagged hide">Flagged</span>
       </div>
       <p id="q-text" class="q-text"></p>
@@ -435,6 +452,7 @@
         <div id="exp-trick" class="exp-trick hide"></div>
         <div class="exp-actions">
           <button id="btn-listen" class="btn-secondary" type="button">🔊 Listen</button>
+          <button id="btn-imp-exp" class="btn-secondary imp" type="button">★ Save Important</button>
           <button id="btn-master" class="btn-secondary" type="button">Mark Mastered</button>
           <button id="btn-review-later" class="btn-secondary" type="button">Flag for Review</button>
         </div>
@@ -471,6 +489,7 @@
         <select id="rev-filter" style="width:auto;padding:6px 10px;font-size:13px">
           <option value="all">All Questions</option>
           <option value="wrong">Wrong / Skipped</option>
+          <option value="important">Important ★</option>
           <option value="flagged">Flagged</option>
         </select>
       </div>
@@ -481,9 +500,10 @@
 
 <footer id="exam-footer" class="footer-bar hide">
   <div class="footer-inner">
-    <button id="btn-prev" class="f-btn" type="button">← Previous</button>
+    <button id="btn-prev" class="f-btn" type="button">← Prev</button>
+    <button id="btn-imp" class="f-btn imp" type="button">★ Imp</button>
     <button id="btn-flag" class="f-btn flag" type="button">Flag</button>
-    <button id="btn-next" class="f-btn next" type="button">Next Page →</button>
+    <button id="btn-next" class="f-btn next" type="button">Next →</button>
   </div>
 </footer>
 
@@ -553,88 +573,13 @@ const BANDS = [
 
 const STARTER = [
   {"id":"1A-001","part":"1A","band":"90-100","question":"In government office procedure, 'Noting' primarily refers to:","options":["Internal remarks/analysis recorded on a file to help decision-making","Final letter sent outside the office","Press release for media","Monthly salary sheet"],"answer":0,"explain":"Noting file ke left/green sheet par officers ke comments aur tajziye hote hain jo faislay mein madad dete hain.","trap":"Bahar bheje jane wale final khat ko 'drafting' kehte hain, noting nahi.","trick":"N = Notes Inside."},
-  {"id":"1A-002","part":"1A","band":"90-100","question":"What does the file flag 'DFA' stand for?","options":["Daily File Attendance","Draft For Approval","Departmental Finance Audit","Director Filing Account"],"answer":1,"explain":"Jab koi officer letter ka draft bana kar boss ki manzoori ke liye rakhta hai to DFA lagata hai.","trap":"'Document For Archive' ya 'Audit' trap options hain.","trick":"DFA = Draft For Approval."},
-  {"id":"1A-003","part":"1A","band":"80-89","question":"Which correspondence style is used for semi-formal official communication between two senior officers addressed by name?","options":["Circular","Office Order","Demi-Official (D.O.) letter","Gazette Notification"],"answer":2,"explain":"D.O. letter personal attention hasil karne ke liye 'Dear Mr./Ms.' ke sath likha jata hai.","trap":"Routine office transfers/duties ke liye Office Order use hota hai.","trick":"D.O. = Dear Officer."},
-  {"id":"1A-004","part":"1A","band":"80-89","question":"Which document circulates common policy instructions simultaneously to multiple subordinate offices or employees?","options":["Circular","Personal diary","Voucher","Tender receipt"],"answer":0,"explain":"Circular aam maloomat ya policy sab offices/staff tak ek sath pohanchata hai.","trap":"Single employee ka transfer order Office Order hota hai.","trick":"Circle everyone = Circular."},
-  {"id":"1A-005","part":"1A","band":"60-69","question":"A 'Corrigendum' is issued primarily to:","options":["Appoint a new officer","Cancel a meeting permanently","Approve leave","Correct a typographical or factual error in a previously issued document"],"answer":3,"explain":"Pehle se jari advertisement ya notification mein galti theek karne ke liye Corrigendum nikalta hai.","trap":"Nayi information jorne ko 'Addendum' kehte hain; galti theek karne ko 'Corrigendum'.","trick":"Correct = Corrigendum."},
-  {"id":"1A-006","part":"1A","band":"40-49","question":"What does 'U.O. Note' stand for in secretariat correspondence?","options":["Urgent Office Note","Unofficial Note","Under Order Note","Unified Order Note"],"answer":1,"explain":"Inter-departmental mashware aur file remarks ke liye Unofficial (U.O.) Note chalta hai.","trap":"'Urgent Office' galat full form hai.","trick":"U.O. = Unofficial."},
-
-  {"id":"1B-001","part":"1B","band":"90-100","question":"On an official file, the flag 'PUC' stands for:","options":["Paper Under Consideration","Pending Urgent Copy","Public Utility Circular","Permanent Union Card"],"answer":0,"explain":"Jis taza khat ya darkhwast par action liya ja raha ho use PUC flag lagta hai.","trap":"File par purane reference ke liye 'FR' ya flag letters alag hotay hain.","trick":"PUC = Paper Under Consideration."},
-  {"id":"1B-002","part":"1B","band":"90-100","question":"The written official record of discussions and decisions taken in a meeting is called:","options":["Agenda","Memorandum","Minutes","Roster"],"answer":2,"explain":"Meeting ke baad jo faisle aur proceedings record hoti hain wo Minutes kehlati hain.","trap":"Meeting se pehle wala topic list 'Agenda' hota hai.","trick":"After Meeting = Minutes."},
-  {"id":"1B-003","part":"1B","band":"80-89","question":"A numbered list of items scheduled to be discussed in a meeting is called the:","options":["Minutes","Agenda","Docket","Invoice"],"answer":1,"explain":"Agenda meeting se pehle members ko bheja jata hai taake wo tayyar ho kar aayein.","trap":"Agenda aur Minutes ko ulta tick na karein.","trick":"A = Ahead (Agenda)."},
-  {"id":"1B-004","part":"1B","band":"80-89","question":"Which register logs all incoming official letters received in an office?","options":["Dispatch Register","Stock Register","Leave Register","Diary / Receipt Register"],"answer":3,"explain":"Aane wali daak Diary/Receipt register mein aur jane wali Dispatch register mein darj hoti hai.","trap":"Outgoing letters ke liye Dispatch Register hota hai.","trick":"In = Diary; Out = Dispatch."},
-  {"id":"1B-005","part":"1B","band":"70-79","question":"What does the file flag 'FR' usually represent?","options":["Fresh Receipt","Final Report","Financial Record","File Register"],"answer":0,"explain":"Office mein aane wali nayi daak/dakhal shuda paper ko FR (Fresh Receipt) se mark kiya jata hai.","trap":"'Final Report' aksar distractor hota hai.","trick":"FR = Fresh Receipt."},
-  {"id":"1B-006","part":"1B","band":"20-29","question":"Sorting and safely disposing of obsolete office files after their retention period expires is known as:","options":["Indexing","Docketing","Weeding","Noting"],"answer":2,"explain":"Purane aur be-kaam records ko rules ke mutabiq hatana Weeding kehlata hai.","trap":"Indexing files dhondhne ki list hai, weeding disposal hai.","trick":"Remove Weeds = Weeding."},
-
   {"id":"2A-S1","part":"2A","band":"90-100","question":"In a Pakistani public university with both Senate and Syndicate, which body serves as the chief executive body?","options":["Academic Council","Syndicate","Senate","Board of Studies"],"answer":1,"explain":"Syndicate rozmarra executive aur administrative faisle sambhalti hai.","trap":"Senate highest oversight body hoti hai, daily executive Syndicate hai.","trick":"S-E = Syndicate Executive."},
-  {"id":"2A-S2","part":"2A","band":"90-100","question":"Who is generally the Chancellor of a provincial public university in Pakistan?","options":["President of Pakistan","Chief Minister","Chief Justice of High Court","Governor of the province"],"answer":3,"explain":"Provincial universities ka Chancellor soobe ka Governor hota hai.","trap":"Federal universities ka Chancellor President hota hai.","trick":"Province = Governor."},
-  {"id":"2A-S3","part":"2A","band":"80-89","question":"Which university officer is the custodian of the common seal and usually acts as Secretary of the Syndicate?","options":["Treasurer","Dean","Registrar","Pro-Chancellor"],"answer":2,"explain":"Registrar records, common seal aur Syndicate/Senate ke meetings ka secretary hota hai.","trap":"Controller sirf exams aur results sambhalta hai.","trick":"R = Records & Registrar."},
-  {"id":"2A-S4","part":"2A","band":"70-79","question":"Which statutory body evaluates and approves MPhil/PhD research proposals and supervisors?","options":["Board of Advanced Studies and Research (BASR)","F&P Committee","Discipline Committee","Estate Committee"],"answer":0,"explain":"Postgraduate research standards aur titles BASR monitor karta hai.","trap":"Undergraduate syllabus Board of Studies dekhta hai.","trick":"Advanced Research = BASR."},
-  {"id":"2A-S5","part":"2A","band":"60-69","question":"What is the standard descending legal hierarchy of university governance instruments?","options":["Act → Statutes → Regulations → Rules","Rules → Regulations → Statutes → Act","Statutes → Act → Rules → Regulations","Regulations → Act → Statutes → Rules"],"answer":0,"explain":"Act sab se upar hota hai, phir Statutes, Regulations aur aakhir mein routine Rules.","trap":"Regulations ko Statutes se upar mat rakhna.","trick":"A-S-R-R."},
-  {"id":"2A-S6","part":"2A","band":"40-49","question":"Which national council accredits teacher education programs (e.g., B.Ed.) in Pakistan?","options":["PEC","NACTE","PMDC","PBC"],"answer":1,"explain":"NACTE (National Accreditation Council for Teacher Education) teacher education programs accredit karta hai.","trap":"PEC engineering aur PMDC medical ke liye hai.","trick":"TE = Teacher Ed = NACTE."},
-
   {"id":"2B-S1","part":"2B","band":"90-100","question":"In the communication process, interpreting a received message into meaningful ideas is called:","options":["Encoding","Decoding","Channeling","Noise"],"answer":1,"explain":"Sender encode karta hai aur receiver message samajh kar decode karta hai.","trap":"Message banana encoding hai; samajhna decoding hai.","trick":"Receiver Decodes."},
-  {"id":"2B-S2","part":"2B","band":"80-89","question":"What is the diplomatic title of the head of mission exchanged between Commonwealth countries (e.g., Pakistan and UK)?","options":["High Commissioner","Consul General","Charge d'Affaires","Attache"],"answer":0,"explain":"Commonwealth countries aapas mein Ambassadors ke bajaye High Commissioners bhejti hain.","trap":"Non-Commonwealth mulkon mein Ambassador hota hai.","trick":"Commonwealth = High Commissioner."},
-  {"id":"2B-S3","part":"2B","band":"70-79","question":"On an official invitation card, 'RSVP — Regrets Only' means:","options":["Everyone must confirm attendance","Invitees reply only if they CANNOT attend","Guests may bring two friends","Informal dress code"],"answer":1,"explain":"Regrets Only ka matlab hai agar nahi aa sakte to ittila dein; chup rehna 'Yes' samjha jata hai.","trap":"Normal RSVP mein yes/no dono batana hota hai.","trick":"Regret = Can't Come."},
-  {"id":"2B-S4","part":"2B","band":"60-69","question":"In the RACE PR process, which final stage measures whether campaign goals were achieved?","options":["Action","Evaluation","Research","Communication"],"answer":1,"explain":"Evaluation outcomes aur impact measure karti hai (RACE ka aakhri step).","trap":"Research pehla step hai, evaluation aakhri.","trick":"R-A-C-E (End = Eval)."},
-  {"id":"2B-S5","part":"2B","band":"40-49","question":"The host country's formal approval of a newly nominated foreign ambassador is called:","options":["Agenda","Memo","Agrément","Circular"],"answer":2,"explain":"Agrément host mulk ki razaamandi hoti hai jo ambassador ke aane se pehle li jati hai.","trap":"Persona non grata iska ulta (unwelcome) hota hai.","trick":"Agree = Agrément."},
-  {"id":"2B-S6","part":"2B","band":"20-29","question":"In media relations, what is a 'soundbite'?","options":["A short, memorable, quotable phrase suited for broadcast news","A 20-page policy PDF","Background music","A press embargo"],"answer":0,"explain":"TV/radio news ke liye chhota, asar-daar jumla soundbite kehlata hai.","trap":"Lamba lecture soundbite nahi hota.","trick":"Bite-sized quote."},
-
   {"id":"3A-001","part":"3A","band":"90-100","question":"Fill in the blank: 'He is senior ___ me by three years.'","options":["than","to","from","over"],"answer":1,"explain":"Senior, junior, superior, inferior, prior jaise Latin adjectives ke sath 'to' lagta hai.","trap":"'than' lagana NTS ka sab se purana grammar trap hai.","trick":"-ior takes TO."},
-  {"id":"3A-002","part":"3A","band":"90-100","question":"Choose the correct verb: 'Neither the Registrar nor the clerks ___ present today.'","options":["was","is","were","has been"],"answer":2,"explain":"'Neither...nor' mein verb qareeb wale subject ('clerks' = plural) ke mutabiq aata hai.","trap":"Registrar dekh kar 'was' lagane ki galti na karein.","trick":"Nearest subject wins."},
-  {"id":"3A-003","part":"3A","band":"80-89","question":"Passive voice of: 'The officer signed the letter.'","options":["The letter is signed by the officer.","The letter had signed the officer.","The letter was signed by the officer.","The letter has been signed by the officer."],"answer":2,"explain":"Past simple ('signed') ka passive 'was/were + V3' banta hai.","trap":"Tense kabhi mat badlein ('is signed' ya 'has been' galat hain).","trick":"V2 -> was/were + V3."},
-  {"id":"3A-004","part":"3A","band":"70-79","question":"Complete the conditional: 'If I ___ you, I would revise the draft.'","options":["am","was","were","will be"],"answer":2,"explain":"Imaginary/hypothetical conditional mein I/he/she ke sath 'were' lagta hai.","trap":"Bol-chaal mein log 'was' bolte hain, magar formal grammar mein 'were' sahi hai.","trick":"If I were..."},
-  {"id":"3A-005","part":"3A","band":"60-69","question":"Fill in the blank: 'She abstained ___ voting in the meeting.'","options":["to","with","by","from"],"answer":3,"explain":"'Abstain' hamesha fixed preposition 'from' leta hai.","trap":"'abstain to' ya 'abstain of' galat hain.","trick":"Abstain FROM."},
-  {"id":"3A-006","part":"3A","band":"40-49","question":"Identify the grammatically correct sentence:","options":["One of the student are absent.","One of the students is absent.","One of the students are absent.","One of student is absent."],"answer":1,"explain":"'One of the' ke baad noun PLURAL ('students') aur verb SINGULAR ('is') hota hai.","trap":"'students' dekh kar 'are' mat laga dein.","trick":"One ... IS."},
-
-  {"id":"3B-001","part":"3B","band":"90-100","question":"Choose the closest synonym of 'CANDID':","options":["Secretive","Frank","Cruel","Lazy"],"answer":1,"explain":"Candid ka matlab saaf-go aur imaandar (frank/honest) hota hai.","trap":"'Candidate' se confuse na hon.","trick":"Candid camera = Honest shot."},
-  {"id":"3B-002","part":"3B","band":"80-89","question":"Choose the antonym of 'OBSOLETE':","options":["Outdated","Ancient","Modern","Broken"],"answer":2,"explain":"Obsolete = purana/out of use, to uska ulta Modern/current hoga.","trap":"Synonym ('Outdated') tick karne se bachein.","trick":"Antonym = Opposite!"},
-  {"id":"3B-003","part":"3B","band":"70-79","question":"The idiom 'to burn the midnight oil' means:","options":["To waste electricity","To study or work late into the night","To start a fire","To sleep early"],"answer":1,"explain":"Raat der tak mehnat ya parhai karne ke liye ye muhawara use hota hai.","trap":"Literal meaning (bijli/fire) trap hota hai.","trick":"Late lamp = Late study."},
-  {"id":"3B-004","part":"3B","band":"60-69","question":"Choose the closest synonym of 'PRAGMATIC':","options":["Dreamy","Practical","Reckless","Hostile"],"answer":1,"explain":"Pragmatic = haqeeqat-pasand aur practical.","trap":"'Idealistic' iska antonym hai.","trick":"Prag = Practical."},
-  {"id":"3B-005","part":"3B","band":"30-39","question":"What does the Latin phrase 'bona fide' mean?","options":["In bad faith","In good faith / genuine","For this purpose","After the fact"],"answer":1,"explain":"Bona fide = khalis, asli, nek-niyati se.","trap":"'Mala fide' ka matlab bad-niyati hota hai; 'ad hoc' = temporary purpose.","trick":"Bona = Good."},
-  {"id":"3B-006","part":"3B","band":"20-29","question":"One-word substitution for 'a speech delivered without prior preparation':","options":["Epilogue","Extempore","Monologue","Obituary"],"answer":1,"explain":"Bina tayyari ke ki jane wali taqreer extempore/impromptu kehlati hai.","trap":"Monologue akele kirdar ka lamba jumla hota hai.","trick":"Ex-temp = Out of the moment."},
-
   {"id":"4A-001","part":"4A","band":"90-100","question":"Which is the highest mountain peak in Balochistan?","options":["Takht-e-Sulaiman","Zarghoon Ghar","Chiltan","Koh-e-Murdar"],"answer":1,"explain":"Zarghoon Ghar (3,578 m) Balochistan ki sab se oonchi choti hai.","trap":"Takht-e-Sulaiman doosri oonchi choti hai, pehli nahi.","trick":"Z before T = Zarghoon 1st."},
-  {"id":"4A-002","part":"4A","band":"90-100","question":"Where is the headquarters of the International Court of Justice (ICJ)?","options":["New York","Geneva","The Hague","Vienna"],"answer":2,"explain":"ICJ The Hague (Netherlands) mein hai — UN ka wahid organ jo New York se bahar hai.","trap":"UN Headquarters dekh kar New York tick na karein.","trick":"Justice = Hague."},
-  {"id":"4A-003","part":"4A","band":"80-89","question":"On which date did Pakistan purchase Gwadar Port from Oman?","options":["14 August 1947","8 September 1958","23 March 1956","1 July 1948"],"answer":1,"explain":"8 September 1958 ko PM Feroz Khan Noon ke daur mein Pakistan ne Oman se Gwadar khareeda.","trap":"Year 1956/1959 se confuse na hon.","trick":"8 Sep 1958."},
-  {"id":"4A-004","part":"4A","band":"70-79","question":"Which mountain pass connects Quetta to Chaman?","options":["Bolan Pass","Khyber Pass","Khojak Pass","Lowari Pass"],"answer":2,"explain":"Khojak Pass Quetta/Qilla Abdullah ko Chaman aur Afghan border se milata hai.","trap":"Bolan Pass Quetta ko Sibi se milata hai.","trick":"Q-C = Khojak; Q-S = Bolan."},
-  {"id":"4A-005","part":"4A","band":"60-69","question":"What is the capital city of Australia?","options":["Sydney","Melbourne","Canberra","Perth"],"answer":2,"explain":"Australia ka capital Canberra hai.","trap":"Sydney sab se bara shehar hai, capital nahi.","trick":"Can-berra."},
-  {"id":"4A-006","part":"4A","band":"50-59","question":"K2 (Chhogori) is located in which mountain range?","options":["Himalayas","Karakoram","Hindu Kush","Sulaiman"],"answer":1,"explain":"K2 (8,611 m) Gilgit-Baltistan / Xinjiang border par Karakoram Range mein waqe hai.","trap":"Everest Himalayas mein hai, K2 Karakoram mein.","trick":"K2 = Karakoram."},
-
-  {"id":"4B-001","part":"4B","band":"90-100","question":"The Objectives Resolution was passed by the Constituent Assembly on:","options":["14 August 1947","1 July 1948","12 March 1949","23 March 1956"],"answer":2,"explain":"12 March 1949 ko PM Liaquat Ali Khan ki peshkash par Objectives Resolution manzoor hui.","trap":"1 July 1948 ko State Bank ka iftitah hua tha.","trick":"49 = Objectives."},
-  {"id":"4B-002","part":"4B","band":"80-89","question":"Who was the first recipient of Pakistan's Nishan-e-Haider?","options":["Major Aziz Bhatti","Capt. Raja Muhammad Sarwar","Rashid Minhas","Major Tufail Muhammad"],"answer":1,"explain":"Capt. Raja Muhammad Sarwar ko 1948 Kashmir war mein shahadat par pehla Nishan-e-Haider mila.","trap":"Rashid Minhas sab se kam umar aur Air Force ke wahid recipient hain.","trick":"1st NH = Sarwar (1948)."},
-  {"id":"4B-003","part":"4B","band":"70-79","question":"Deficiency of Vitamin C causes which disease?","options":["Rickets","Beriberi","Night Blindness","Scurvy"],"answer":3,"explain":"Vitamin C ki kami se masooron se khoon (Scurvy) hota hai.","trap":"Vit A=Night Blindness, B1=Beriberi, D=Rickets.","trick":"A-B1-C-D = N-B-S-R."},
-  {"id":"4B-004","part":"4B","band":"70-79","question":"Which Surah of the Holy Quran does NOT start with Bismillah?","options":["An-Naml","At-Tawbah","Al-Baqarah","Al-Kausar"],"answer":1,"explain":"Surah At-Tawbah (Surah 9) bina Bismillah ke shuru hoti hai; An-Naml mein 2 baar aati hai.","trap":"An-Naml mein Bismillah double hai, zero nahi.","trick":"Zero = Tawbah; Two = Naml."},
-  {"id":"4B-005","part":"4B","band":"50-59","question":"Which gas makes up roughly 78% of Earth's dry atmosphere?","options":["Oxygen","Carbon Dioxide","Nitrogen","Argon"],"answer":2,"explain":"Nitrogen ~78% aur Oxygen ~21% hoti hai.","trap":"Log Oxygen sab se zyada samajh kar galti karte hain.","trick":"N-78 / O-21."},
-  {"id":"4B-006","part":"4B","band":"40-49","question":"United Nations (UN) Day is observed every year on:","options":["5 October","24 October","10 December","22 April"],"answer":1,"explain":"UN Charter 24 October 1945 ko nafiz hua tha.","trap":"5 Oct Teachers' Day aur 10 Dec Human Rights Day hai.","trick":"24 Oct 1945 = UN."},
-
   {"id":"5A-001","part":"5A","band":"90-100","question":"What is 15% of 400?","options":["45","50","60","75"],"answer":2,"explain":"10% of 400 = 40; 5% = 20; 40 + 20 = 60.","trap":"Multiply 15 × 4 seedha kar lein (60).","trick":"10% + 5% rule."},
-  {"id":"5A-002","part":"5A","band":"90-100","question":"What is the average of 10, 20, 30, 40, and 50?","options":["25","30","35","40"],"answer":1,"explain":"Sum = 150; 150 ÷ 5 = 30 (barabar gap wali series ka middle number hi average hai).","trap":"Middle value sirf evenly spaced numbers par lagta hai.","trick":"Middle = 30."},
-  {"id":"5A-003","part":"5A","band":"80-89","question":"The ratio of boys to girls is 3:5. If there are 80 students in total, how many are girls?","options":["30","40","48","50"],"answer":3,"explain":"Total parts = 3 + 5 = 8. One part = 80 ÷ 8 = 10. Girls = 5 × 10 = 50.","trap":"30 boys ki sankhya hai, sawal girls pooch raha hai!","trick":"5/8 × 80 = 50."},
-  {"id":"5A-004","part":"5A","band":"70-79","question":"An item bought for Rs. 500 is sold for Rs. 600. What is the profit percentage?","options":["15%","20%","25%","10%"],"answer":1,"explain":"Profit = 100. Profit % = (100 ÷ 500) × 100 = 20%.","trap":"Hamesha Cost Price (500) se divide karein, Selling Price (600) se nahi.","trick":"Profit / Cost × 100."},
-  {"id":"5A-005","part":"5A","band":"60-69","question":"A car travels 180 km in 3 hours. What is its average speed?","options":["45 km/h","50 km/h","60 km/h","90 km/h"],"answer":2,"explain":"Speed = Distance ÷ Time = 180 ÷ 3 = 60 km/h.","trap":"Units zaroor check karein (km & hours).","trick":"S = D / T."},
-  {"id":"5A-006","part":"5A","band":"50-59","question":"If 6 workers complete a job in 10 days, how many days will 12 workers take at the same rate?","options":["20 days","10 days","5 days","6 days"],"answer":2,"explain":"Workers double (6→12) to days half (10→5). Inverse proportion: 6×10 ÷ 12 = 5.","trap":"Seedha double (20) mat karna — zyada log kam din lagate hain.","trick":"M1×D1 = M2×D2."},
-
-  {"id":"5B-001","part":"5B","band":"90-100","question":"Complete the series: 2, 6, 12, 20, 30, ?","options":["36","40","42","48"],"answer":2,"explain":"Gaps barh rahe hain: +4, +6, +8, +10, agla +12 → 30 + 12 = 42.","trap":"Har baar +10 mat lagana; difference ka difference check karein.","trick":"Even step up (+12)."},
-  {"id":"5B-002","part":"5B","band":"80-89","question":"Complete the letter series: A, C, F, J, O, ?","options":["S","T","U","V"],"answer":2,"explain":"Positions: 1, 3, 6, 10, 15 (+2,+3,+4,+5). Agla +6 → 21st letter = U.","trap":"Counting mein A=1 se careful ginti karein.","trick":"15 + 6 = 21 (U)."},
-  {"id":"5B-003","part":"5B","band":"70-79","question":"Pointing to a man, Ali says: 'He is the only son of my father's father.' Who is the man?","options":["Ali's brother","Ali's uncle","Ali's father","Ali's cousin"],"answer":2,"explain":"'Father's father' = dada. Dada ka 'only son' (iklauta beta) = Ali ka apna walid (father).","trap":"'Only son' keyword miss na karein, warna uncle lag sakta hai.","trick":"Only son = Father."},
-  {"id":"5B-004","part":"5B","band":"60-69","question":"A person walks 5 km North, turns East for 3 km, then turns South for 5 km. Where is he from the start?","options":["3 km East","5 km North","8 km East","0 km"],"answer":0,"explain":"5 km North aur 5 km South ek dosre ko cancel kar dete hain. Sirf 3 km East bacha.","trap":"Total distance (13 km) nahi, net displacement poocha gaya hai.","trick":"North cancels South."},
-  {"id":"5B-005","part":"5B","band":"50-59","question":"If CAT is coded as DBU, how is DOG coded?","options":["EPH","EPG","CNF","FOH"],"answer":0,"explain":"Har letter +1 aage: D→E, O→P, G→H = EPH.","trap":"Middle ya last letter +1 check karna mat bhoolna.","trick":"Shift +1."},
-  {"id":"5B-006","part":"5B","band":"30-39","question":"Statements: All doctors are graduates. Some graduates are athletes. Which conclusion definitely follows?","options":["All doctors are athletes","Some doctors are athletes","No doctor is an athlete","None of these necessarily follows"],"answer":3,"explain":"Possible hai athletes sirf non-doctor graduates hon — to doctors se koi definite link nahi banta.","trap":"'Some' ko automatic overlap mat maan lena.","trick":"Draw Venn with zero overlap."},
-
   {"id":"6A-001","part":"6A","band":"90-100","question":"In MS Word, which keyboard shortcut inserts a hyperlink?","options":["Ctrl + H","Ctrl + K","Ctrl + L","Ctrl + J"],"answer":1,"explain":"Ctrl+K hyperlink insert karta hai (Ctrl+H = Find & Replace, Ctrl+J = Justify).","trap":"Ctrl+H ko hyperlink mat samjhein.","trick":"K = linK."},
-  {"id":"6A-002","part":"6A","band":"90-100","question":"In MS Excel, every formula MUST start with which symbol?","options":["#","@","=","&"],"answer":2,"explain":"Excel har formula '=' sign se pehchanta hai (jaise =SUM(A1:A5)).","trap":"'+' bhi kaam kar sakta hai magar standard aur official symbol '=' hai.","trick":"Always '='."},
-  {"id":"6A-003","part":"6A","band":"80-89","question":"Which Excel function counts ONLY cells containing numeric values?","options":["COUNT","COUNTA","SUM","LEN"],"answer":0,"explain":"COUNT sirf numbers ginta hai; COUNTA text + numbers dono non-empty cells ginta hai.","trap":"COUNT aur COUNTA ko mix na karein.","trick":"A = All non-empty."},
-  {"id":"6A-004","part":"6A","band":"70-79","question":"Which function key opens the 'Save As' dialog box in MS Word and Excel?","options":["F5","F7","F11","F12"],"answer":3,"explain":"F12 seedha Save As dialog kholta hai (F7 Spell Check hai).","trap":"Ctrl+S Save karta hai; Save As ke liye F12.","trick":"F12 = Save As."},
-  {"id":"6A-005","part":"6A","band":"60-69","question":"Which MS Word feature merges a letter template with an Excel contact list for bulk personalized letters?","options":["Track Changes","Mail Merge","Macros","Watermark"],"answer":1,"explain":"Mail Merge ek hi template se hazaaron naam/pate wale letters banata hai.","trap":"Track Changes editing review ke liye hota hai.","trick":"Merge list = Mail Merge."},
-  {"id":"6A-006","part":"6A","band":"30-39","question":"Which Excel function looks up a value in the leftmost column of a table and returns a match in the same row?","options":["HLOOKUP","VLOOKUP","COUNTIF","TRIM"],"answer":1,"explain":"VLOOKUP vertically (left column neeche) dhoondta hai.","trap":"HLOOKUP top row mein horizontally dhoondta hai.","trick":"V = Vertical."},
-
-  {"id":"6B-001","part":"6B","band":"90-100","question":"In an email, addresses placed in the 'BCC' field are:","options":["Visible to everyone","Hidden from other recipients","Blocked automatically","Marked as spam"],"answer":1,"explain":"BCC (Blind Carbon Copy) doosre recipients se email addresses chhupata hai.","trap":"CC mein sab addresses ek dosre ko dikhte hain.","trick":"B = Blind/Hidden."},
-  {"id":"6B-002","part":"6B","band":"80-89","question":"Which computer memory is volatile (clears when power turns off)?","options":["ROM","Hard Disk","RAM","SSD"],"answer":2,"explain":"RAM temporary working memory hai; bijli band hone par data mit jata hai.","trap":"ROM aur SSD non-volatile (permanent) hain.","trick":"RAM = Temporary."},
-  {"id":"6B-003","part":"6B","band":"70-79","question":"What does 'CPU' stand for?","options":["Central Processing Unit","Computer Personal Unit","Core Program Utility","Central Power Unit"],"answer":0,"explain":"CPU computer ka dimagh (Central Processing Unit) hota hai.","trap":"'Control Processing Unit' galat wording hai.","trick":"Central Processing."},
-  {"id":"6B-004","part":"6B","band":"60-69","question":"How many bits equal 1 Byte?","options":["4","8","16","32"],"answer":1,"explain":"1 Byte = 8 bits (4 bits = 1 Nibble).","trap":"4 bits ko nibble kehte hain, byte nahi.","trick":"8 bits = 1 Byte."},
-  {"id":"6B-005","part":"6B","band":"30-39","question":"Which protocol is primarily used to SEND emails to a mail server?","options":["HTTP","FTP","SMTP","IMAP"],"answer":2,"explain":"SMTP (Simple Mail Transfer Protocol) email bhejne ke liye hai; IMAP/POP3 receive karne ke liye.","trap":"HTTP web ke liye aur FTP files ke liye hota hai.","trick":"S = Send (SMTP)."},
-  {"id":"6B-006","part":"6B","band":"20-29","question":"What is 'phishing' in cybersecurity?","options":["Compressing large videos","Speeding up Wi-Fi","Deceptive attempts to steal passwords or data via fake emails/sites","Cloud file backup"],"answer":2,"explain":"Phishing fake messages/links ke zariye passwords aur bank details churata hai.","trap":"'Pishing' ko fishing se confuse mat karna.","trick":"Hook = Phishing."}
+  {"id":"6B-001","part":"6B","band":"90-100","question":"In an email, addresses placed in the 'BCC' field are:","options":["Visible to everyone","Hidden from other recipients","Blocked automatically","Marked as spam"],"answer":1,"explain":"BCC (Blind Carbon Copy) doosre recipients se email addresses chhupata hai.","trap":"CC mein sab addresses ek dosre ko dikhte hain.","trick":"B = Blind/Hidden."}
 ];
 
 const LS = {
@@ -642,6 +587,7 @@ const LS = {
   seen: "nts_cbt_v1_seen",
   mastered: "nts_cbt_v1_mastered",
   wrong: "nts_cbt_v1_wrong",
+  important: "nts_cbt_v1_important",
   prefs: "nts_cbt_v1_prefs"
 };
 
@@ -649,6 +595,7 @@ let bank = [];
 let seenSet = new Set();
 let masteredSet = new Set();
 let wrongSet = new Set();
+let importantSet = new Set();
 let prefs = { theme: "dark", size: "md", shield: false };
 
 let session = {
@@ -683,6 +630,7 @@ function loadState() {
     seenSet = new Set(JSON.parse(localStorage.getItem(LS.seen) || "[]"));
     masteredSet = new Set(JSON.parse(localStorage.getItem(LS.mastered) || "[]"));
     wrongSet = new Set(JSON.parse(localStorage.getItem(LS.wrong) || "[]"));
+    importantSet = new Set(JSON.parse(localStorage.getItem(LS.important) || "[]"));
     const savedBank = JSON.parse(localStorage.getItem(LS.bank) || "[]");
     mergeIntoBank(STARTER);
     if (Array.isArray(savedBank) && savedBank.length) mergeIntoBank(savedBank);
@@ -697,6 +645,7 @@ function saveState() {
     localStorage.setItem(LS.seen, JSON.stringify([...seenSet]));
     localStorage.setItem(LS.mastered, JSON.stringify([...masteredSet]));
     localStorage.setItem(LS.wrong, JSON.stringify([...wrongSet]));
+    localStorage.setItem(LS.important, JSON.stringify([...importantSet]));
     localStorage.setItem(LS.prefs, JSON.stringify(prefs));
   } catch (e) {}
 }
@@ -828,6 +777,7 @@ function renderHomeStats() {
   $("stat-unseen").textContent = bank.filter(q => !seenSet.has(q.id)).length;
   $("stat-wrong").textContent = bank.filter(q => wrongSet.has(q.id)).length;
   $("stat-mastered").textContent = bank.filter(q => masteredSet.has(q.id)).length;
+  $("stat-important").textContent = bank.filter(q => importantSet.has(q.id)).length;
 }
 
 function shuffle(arr) {
@@ -857,13 +807,17 @@ function buildTestPool(customList) {
   const poolMode = $("sel-pool").value;
 
   let pool = bank.filter(q => (part === "ALL" || q.part === part) && (band === "ALL" || q.band === band));
-  if (poolMode === "unseen") pool = pool.filter(q => !seenSet.has(q.id));
+  if (poolMode === "important") pool = pool.filter(q => importantSet.has(q.id));
+  else if (poolMode === "unseen") pool = pool.filter(q => !seenSet.has(q.id));
   else if (poolMode === "wrong") pool = pool.filter(q => wrongSet.has(q.id));
   else if (poolMode === "unmastered") pool = pool.filter(q => !masteredSet.has(q.id));
 
   if (!pool.length) {
     alert("No MCQs match that filter. Change Pool/Part/Band and try again.");
     return null;
+  }
+  if (poolMode === "important") {
+    return shuffle(pool).slice(0, Math.min(count, pool.length)).map(prepareQuestion);
   }
   const unseen = shuffle(pool.filter(q => !seenSet.has(q.id)));
   const seen = shuffle(pool.filter(q => seenSet.has(q.id)));
@@ -927,6 +881,14 @@ function startSession(customList) {
   renderQuestion();
 }
 
+function toggleImportant(qId) {
+  if (importantSet.has(qId)) importantSet.delete(qId);
+  else importantSet.add(qId);
+  saveState();
+  renderHomeStats();
+  renderQuestion();
+}
+
 function renderQuestion() {
   stopSpeech();
   const q = session.items[session.idx];
@@ -937,10 +899,15 @@ function renderQuestion() {
 
   $("q-part").textContent = `${q.part} • ${PARTS[q.part] || q.part}`;
   $("q-band").textContent = `${q.band}% band`;
+
   const isFlagged = session.flags.has(q.id);
+  const isImp = importantSet.has(q.id);
   $("q-status").classList.toggle("hide", !isFlagged);
+  $("q-imp-badge").classList.toggle("hide", !isImp);
   $("btn-flag").classList.toggle("on", isFlagged);
-  $("btn-flag").textContent = isFlagged ? "Flagged ★" : "Flag";
+  $("btn-flag").textContent = isFlagged ? "Flagged" : "Flag";
+  $("btn-imp").classList.toggle("on", isImp);
+  $("btn-imp").textContent = isImp ? "★ Saved" : "★ Imp";
 
   $("q-text").textContent = q.question;
   const chosen = session.answers[q.id];
@@ -973,13 +940,15 @@ function renderQuestion() {
     if (q.trap) $("exp-trap").textContent = "Exam Trap: " + q.trap;
     $("exp-trick").classList.toggle("hide", !q.trick);
     if (q.trick) $("exp-trick").textContent = "Memory Trick: " + q.trick;
+    $("btn-imp-exp").classList.toggle("on", isImp);
+    $("btn-imp-exp").textContent = isImp ? "★ Saved in Important" : "★ Save Important";
     $("btn-master").textContent = masteredSet.has(q.id) ? "✓ Mastered" : "Mark Mastered";
   } else {
     expCard.classList.add("hide");
   }
 
   $("btn-prev").disabled = session.idx === 0;
-  $("btn-next").textContent = session.idx === total - 1 ? "Submit Test" : "Next Page →";
+  $("btn-next").textContent = session.idx === total - 1 ? "Submit" : "Next →";
 }
 
 function selectOption(i) {
@@ -1057,6 +1026,7 @@ function renderReviewList() {
   const list = lastResult.items.filter(q => {
     const ch = lastResult.answers[q.id];
     if (filter === "wrong") return ch === undefined || ch !== q.dispAnswer;
+    if (filter === "important") return importantSet.has(q.id);
     if (filter === "flagged") return lastResult.flags.has(q.id);
     return true;
   });
@@ -1065,9 +1035,10 @@ function renderReviewList() {
     const ok = ch === q.dispAnswer;
     const statusTxt = ch === undefined ? "Skipped" : (ok ? "Correct" : "Wrong");
     const col = ch === undefined ? "var(--warn)" : (ok ? "var(--ok)" : "var(--bad)");
+    const impTag = importantSet.has(q.id) ? " • ★ Important" : "";
     return `<div class="rev-item">
       <div class="rev-q">${idx + 1}. ${escapeHtml(q.question)}</div>
-      <div class="rev-meta" style="color:${col};font-weight:700">${statusTxt} • Your pick: ${ch === undefined ? "—" : letters[ch]} • Correct: ${letters[q.dispAnswer]} (${escapeHtml(q.dispOptions[q.dispAnswer])})</div>
+      <div class="rev-meta" style="color:${col};font-weight:700">${statusTxt}${impTag} • Your pick: ${ch === undefined ? "—" : letters[ch]} • Correct: ${letters[q.dispAnswer]} (${escapeHtml(q.dispOptions[q.dispAnswer])})</div>
       <div style="font-size:13px">${escapeHtml(q.explain)}</div>
       ${q.trap ? `<div class="exp-trap" style="font-size:12.5px">Trap: ${escapeHtml(q.trap)}</div>` : ""}
       ${q.trick ? `<div class="exp-trick" style="font-size:12.5px">Trick: ${escapeHtml(q.trick)}</div>` : ""}
@@ -1078,7 +1049,8 @@ function renderReviewList() {
 function openMap() {
   $("map-grid").innerHTML = session.items.map((q, i) => {
     let cls = "map-cell";
-    if (session.flags.has(q.id)) cls += " flg";
+    if (importantSet.has(q.id)) cls += " imp";
+    else if (session.flags.has(q.id)) cls += " flg";
     else if (session.answers[q.id] !== undefined) cls += " ans";
     if (i === session.idx) cls += " cur";
     return `<button class="${cls}" data-go="${i}" type="button">${i + 1}</button>`;
@@ -1126,6 +1098,7 @@ function handleImportJson(raw) {
       if (Array.isArray(parsed.seen)) parsed.seen.forEach(id => seenSet.add(id));
       if (Array.isArray(parsed.mastered)) parsed.mastered.forEach(id => masteredSet.add(id));
       if (Array.isArray(parsed.wrong)) parsed.wrong.forEach(id => wrongSet.add(id));
+      if (Array.isArray(parsed.important)) parsed.important.forEach(id => importantSet.add(id));
     } else {
       throw new Error("JSON must be an array [ ... ] or a backup object with a 'bank' array.");
     }
@@ -1181,6 +1154,8 @@ function bindEvents() {
     if (session.idx < session.items.length - 1) { session.idx++; renderQuestion(); }
     else submitTest(false);
   });
+  $("btn-imp").addEventListener("click", () => toggleImportant(session.items[session.idx].id));
+  $("btn-imp-exp").addEventListener("click", () => toggleImportant(session.items[session.idx].id));
   $("btn-flag").addEventListener("click", () => {
     const q = session.items[session.idx];
     if (session.flags.has(q.id)) session.flags.delete(q.id); else session.flags.add(q.id);
@@ -1234,7 +1209,13 @@ function bindEvents() {
   $("btn-do-import").addEventListener("click", () => handleImportJson($("import-textarea").value));
 
   $("btn-export").addEventListener("click", () => {
-    const payload = { bank, seen: [...seenSet], mastered: [...masteredSet], wrong: [...wrongSet] };
+    const payload = {
+      bank,
+      seen: [...seenSet],
+      mastered: [...masteredSet],
+      wrong: [...wrongSet],
+      important: [...importantSet]
+    };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -1243,7 +1224,7 @@ function bindEvents() {
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   });
   $("btn-reset-progress").addEventListener("click", () => {
-    if (confirm("Reset seen, wrong & mastered history? (All MCQs stay safe.)")) {
+    if (confirm("Reset seen, wrong & mastered history? (Important ★ & all MCQs stay safe.)")) {
       seenSet.clear(); masteredSet.clear(); wrongSet.clear();
       saveState(); renderHomeStats();
     }
